@@ -1,0 +1,9 @@
+# Freebuff and runtime
+node_modules/
+.env
+
+# Local editor junk
+*.swp
+*~
+.DS_Store
+Thumbs.db

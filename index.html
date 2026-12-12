@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С МАЯ — история в восьми главах</title>
+<meta name="theme-color" content="#0e0c1d">
+<meta name="description" content="Пиксельный альбом воспоминаний: история, которая начинается в мае.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e0c1d'/%3E%3Cpath d='M3 4h10v2H3zm0 4h6v2H3zm0 4h10v2H3z' fill='%23ffd25a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+
+    <!-- ===================== ГЛАВНЫЙ ЭКРАН / ОБЛОЖКА ===================== -->
+    <section id="home" class="screen" data-screen="home" aria-label="Обложка">
+      <canvas id="homeCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+      <div class="home-scrim" aria-hidden="true"></div>
+
+      <div class="topbar">
+        <div class="mini-logo" id="brandHome">С МАЯ</div>
+        <div class="topbar-actions">
+          <button id="btnSoundHome" class="ibtn" type="button" aria-label="Звук"></button>
+          <button id="btnFullHome" class="ibtn" type="button" aria-label="На весь экран"></button>
+        </div>
+      </div>
+
+      <div id="introView" class="home-view intro-view">
+        <div class="intro-kicker">одна история · восемь глав</div>
+        <button id="envelopeWrap" class="envelope-wrap" type="button" aria-label="Открыть письмо и начать">
+          <span class="rays" aria-hidden="true"></span>
+          <canvas id="envelopeCv" width="54" height="40" aria-hidden="true"></canvas>
+          <span class="tag">
+            <b>тебе</b>
+            <small>нажать, чтобы открыть</small>
+          </span>
+        </button>
+        <div class="tapme" id="tapme">нажми на письмо</div>
+      </div>
+
+      <div id="titleView" class="home-view title-view is-hidden">
+        <div class="title-wrap">
+          <div class="eyebrow" id="titleEyebrow">история в восьми главах</div>
+          <h1 class="logo" id="logoTitle">С МАЯ</h1>
+          <div class="logo-sub" id="logoSub">история, которая началась в мае</div>
+          <div class="cast-line is-hidden" id="castLine"></div>
+        </div>
+        <div class="menu" aria-label="Меню">
+          <button id="btnStart" class="pbtn" type="button">▶ НАЧАТЬ</button>
+          <button id="btnTitleFinale" class="pbtn finale-gold is-hidden" type="button">★ ФИНАЛ</button>
+          <button id="btnReset" class="pbtn ghost is-hidden" type="button">↺ ЗАНОВО</button>
+        </div>
+        <div class="loaded" id="loadedLine"></div>
+      </div>
+    </section>
+
+    <!-- ===================== КАРТА ГОДА ===================== -->
+    <section id="mapScreen" class="screen is-hidden" data-screen="map" aria-label="Карта года">
+      <canvas id="mapCanvas" class="bg-canvas map-canvas" tabindex="0" aria-label="Карта истории. Нажми на карту, чтобы идти, или выбери месяц в списке."></canvas>
+      <div class="map-vignette" aria-hidden="true"></div>
+
+      <div class="map-hud">
+        <div class="map-hud-left">
+          <div class="chip map-names"><span id="mapNames">НАША ИСТОРИЯ</span></div>
+          <div class="chip map-months" id="mapMonths">
+            <button id="mapMonthsHead" class="mm-head" type="button" aria-expanded="true" aria-controls="mapMonthsGrid">
+              <span>МЕСЯЦЫ <b id="mapMonthsCount">0/8</b></span><i aria-hidden="true">▾</i>
+            </button>
+            <div class="mm-grid" id="mapMonthsGrid"></div>
+          </div>
+        </div>
+        <div class="map-hud-right">
+          <button id="btnMapFinale" class="ibtn finale-star is-hidden" type="button" aria-label="Открыть финал"></button>
+          <button id="btnSoundMap" class="ibtn" type="button" aria-label="Звук"></button>
+          <button id="btnFullMap" class="ibtn" type="button" aria-label="На весь экран"></button>
+          <button id="btnHomeMap" class="ibtn" type="button" aria-label="На обложку"></button>
+        </div>
+      </div>
+
+      <div class="map-hint" id="mapHint">нажми на карту, чтобы идти</div>
+
+      <div class="map-bottom">
+        <button id="mapPrev" class="map-step" type="button" aria-label="Предыдущая глава">
+          <span class="ms-arrow" aria-hidden="true">◀</span><span class="ms-label"></span>
+        </button>
+        <button id="btnOpenMonth" class="pbtn map-act" type="button">▶ В ПУТЬ: МАЙ</button>
+        <button id="mapNext" class="map-step" type="button" aria-label="Следующая глава">
+          <span class="ms-label"></span><span class="ms-arrow" aria-hidden="true">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== КАЛЕНДАРЬ МЕСЯЦА ===================== -->
+    <section id="calendarScreen" class="overlay is-hidden" data-overlay="calendar" aria-label="Календарь месяца">
+      <div class="veil" data-close="calendar"></div>
+      <div class="book-wrap">
+        <div class="book card-paper" id="book">
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <header class="cal-head">
+            <div class="cal-title-row">
+              <span class="chapter-tag" id="calChapter">ГЛАВА 01</span>
+              <h2 id="calMonth" class="cal-month">МАЙ</h2>
+              <span class="cal-year" id="calYear">2026</span>
+              <button id="calClose" class="ibtn cal-close" type="button" aria-label="Закрыть календарь"></button>
+            </div>
+            <div class="cal-quote" id="calQuote">там, где всё началось</div>
+            <div class="cal-status" id="calStatus"></div>
+          </header>
+          <div class="week" id="calWeek" aria-hidden="true"></div>
+          <div class="grid" id="calGrid"></div>
+          <canvas class="cal-token is-hidden" id="calToken" width="52" height="34" aria-hidden="true"></canvas>
+          <footer class="cal-foot">
+            <button id="calPrev" class="pbtn small ghost" type="button">◀</button>
+            <div class="cal-foot-center">
+              <div class="cal-progress" id="calProgress"></div>
+              <button id="calMap" class="map-link" type="button">на карту</button>
+            </div>
+            <button id="calNext" class="pbtn small ghost" type="button">▶</button>
+          </footer>
+          <div class="cstamp" id="calStamp" aria-hidden="true">ПРОЙДЕНО</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ПРОСМОТР ВОСПОМИНАНИЯ ===================== -->
+    <section id="viewerScreen" class="overlay viewer-overlay is-hidden" data-overlay="viewer" aria-label="Воспоминание">
+      <div class="veil" data-close="viewer"></div>
+      <div class="viewer-wrap">
+        <article class="polaroid" id="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <div class="media" id="viewerMedia"></div>
+          <div class="vbody">
+            <h3 class="vtitle" id="viewerTitle"></h3>
+            <p class="vtext" id="viewerText"></p>
+            <div class="vdialog is-hidden" id="viewerDialog"></div>
+            <div class="vmeta">
+              <span id="viewerDate"></span>
+              <span id="viewerCount"></span>
+            </div>
+          </div>
+          <span id="viewerDemo" class="demo-badge is-hidden">демо</span>
+        </article>
+        <div class="viewer-nav is-hidden" id="viewerNav">
+          <button id="viewerPrev" class="ibtn" type="button" aria-label="Предыдущее"></button>
+          <div id="viewerStrip" class="viewer-strip"></div>
+          <button id="viewerNext" class="ibtn" type="button" aria-label="Следующее"></button>
+        </div>
+        <button id="viewerClose" class="ibtn viewer-close" type="button" aria-label="Закрыть"></button>
+        <div class="viewer-hint">esc — закрыть · ← → — листать</div>
+      </div>
+    </section>
+
+    <!-- ===================== ФИНАЛ ===================== -->
+    <section id="finaleScreen" class="screen is-hidden" data-screen="finale" aria-label="Финал">
+      <canvas id="finaleCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+      <div class="finale-scrim" aria-hidden="true"></div>
+      <div class="topbar">
+        <div class="mini-logo">ФИНАЛ</div>
+        <div class="topbar-actions">
+          <button id="btnSoundFin" class="ibtn dark" type="button" aria-label="Звук"></button>
+          <button id="btnFullFin" class="ibtn dark" type="button" aria-label="На весь экран"></button>
+          <button id="btnMapFin" class="ibtn dark" type="button" aria-label="На карту"></button>
+        </div>
+      </div>
+      <canvas class="finale-path is-hidden" id="finalePath" aria-hidden="true"></canvas>
+      <div class="finale-heart is-hidden" id="finaleHeart" aria-hidden="true"></div>
+      <div class="finale-center is-hidden" id="finaleCenter">это был наш 2026 ★</div>
+      <button class="finale-skip is-hidden" id="finaleSkip" type="button">пропустить</button>
+      <div class="finale-inner">
+        <div class="finale-kicker">последняя страница года</div>
+        <div class="stats" id="finaleStats"></div>
+        <article class="letter" id="letter">
+          <div class="letter-tape" aria-hidden="true"></div>
+          <h2 id="letterTitle">И это только начало</h2>
+          <p id="letterBody"></p>
+          <div class="letter-sign" id="letterSign"></div>
+          <div class="letter-cast is-hidden" id="letterCast"></div>
+        </article>
+        <div class="finale-actions">
+          <button id="btnReplay" class="pbtn" type="button">↺ ПРОЙТИ ГОД ЗАНОВО</button>
+          <button id="btnFinaleMap" class="pbtn ghost" type="button">↩ НА КАРТУ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ПОДТВЕРЖДЕНИЕ ===================== -->
+    <section id="confirm" class="overlay modal is-hidden" aria-label="Подтверждение">
+      <div class="veil" data-close="confirm"></div>
+      <div class="panel card-paper">
+        <h3 id="confirmTitle">начать заново?</h3>
+        <p id="confirmText">Отметки о просмотре будут сброшены. Сами воспоминания останутся на месте.</p>
+        <div class="panel-actions">
+          <button id="confirmNo" class="pbtn ghost" type="button">ОТМЕНА</button>
+          <button id="confirmYes" class="pbtn" type="button">ДА, ЗАНОВО</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="fade" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+  </div>
+</div>
+<script src="story.js"></script>
+<script src="art.js"></script>
+<script src="chars.js?v=5"></script>
+<script src="world.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
